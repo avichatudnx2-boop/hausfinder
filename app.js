@@ -34,6 +34,7 @@
     'Rented out': 'The advert mentions tenants or rental income. Ask whether the house is free to move into.',
     'Shared ownership': 'Legally part of a shared property, like a flat. Monthly fees and joint decisions apply.',
     'Right of residence stays': 'Someone keeps the right to live in the house. Ask when you could move in yourself.',
+    'Sold or reserved': 'The advert text says the house is sold or reserved. It is probably no longer available.',
   };
 
   // ---------- saved state (stays on this phone) ----------
