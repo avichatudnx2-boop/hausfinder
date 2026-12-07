@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>HausFinder</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HausFinder">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <h1>HausFinder</h1>
+    <span id="count" class="muted"></span>
+    <button id="btnFilter" class="pill" aria-haspopup="dialog">Filters</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="all" aria-selected="true">Houses</button>
+    <button role="tab" data-tab="fav">Saved <span id="favCount"></span></button>
+    <button role="tab" data-tab="portals">Portals</button>
+    <button role="tab" data-tab="info">Info</button>
+  </nav>
+  <div class="sortrow" id="sortrow">
+    <label for="sort" class="muted">Sort</label>
+    <select id="sort">
+      <option value="score">Best match</option>
+      <option value="price">Price, low to high</option>
+      <option value="dist">Nearest to Wuppertal</option>
+      <option value="new">Newest</option>
+      <option value="area">Largest living area</option>
+    </select>
+    <div id="chips" class="chips"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="list" aria-live="polite"></section>
+  <section id="portals" hidden></section>
+  <section id="info" hidden></section>
+</main>
+
+<dialog id="filters" aria-label="Filters">
+  <form method="dialog" class="sheet">
+    <div class="sheethead"><h2>Filters</h2><button class="pill" value="close">Done</button></div>
+    <div class="sheetbody">
+      <label class="row">Price up to <output id="oPrice"></output>
+        <input type="range" id="fPriceMax" min="250000" max="330000" step="5000"></label>
+      <label class="row">Price from <output id="oPriceMin"></output>
+        <input type="range" id="fPriceMin" min="200000" max="300000" step="5000"></label>
+      <label class="row">Distance from Wuppertal up to <output id="oDist"></output>
+        <input type="range" id="fDist" min="10" max="100" step="5"></label>
+      <label class="row">Match score at least <output id="oScore"></output>
+        <input type="range" id="fScore" min="0" max="90" step="5"></label>
+      <fieldset><legend>Must be confirmed in the advert</legend>
+        <div class="checks" id="fMust"></div>
+        <p class="muted small">Ticking a box hides houses where the advert does not confirm it. Many adverts leave details out, so each tick shortens the list.</p>
+      </fieldset>
+      <fieldset><legend>Hide</legend>
+        <div class="checks">
+          <label><input type="checkbox" id="fHideFail"> Houses that fail a requirement</label>
+          <label><input type="checkbox" id="fHideRemote"> Places with weak public transport</label>
+          <label><input type="checkbox" id="fHideCatch"> Leasehold, auction, rented out</label>
+          <label><input type="checkbox" id="fHideHidden" checked> Houses I dismissed</label>
+          <label><input type="checkbox" id="fOnlyFull"> Adverts without full details</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Portal</legend><div class="checks" id="fSrc"></div></fieldset>
+      <button type="button" id="fReset" class="pill ghost">Reset all filters</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="detail" aria-label="House details"><div class="sheet" id="detailBody"></div></dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>

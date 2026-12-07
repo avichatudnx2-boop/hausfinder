@@ -1,2 +1,0 @@
-# hausfinder
-HausFinder app
